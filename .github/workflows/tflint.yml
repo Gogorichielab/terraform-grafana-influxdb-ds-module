@@ -63,7 +63,9 @@ jobs:
         working-directory: ./${{ matrix.directory }}
 
       - name: Init TFLint
-        run: tflint --init --loglevel=info
+        run: tflint --init
+        env:
+          TFLINT_LOG: info
         working-directory: ./${{ matrix.directory }}
 
       - name: TFLint ${{ matrix.directory }}
